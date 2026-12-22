@@ -1,7 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="A keyhole inside a speech bubble">
-<defs><linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF4A6E"/><stop offset="1" stop-color="#D3123D"/></linearGradient></defs>
-<rect width="512" height="512" rx="115" fill="url(#tile)"/>
-<g fill="none" stroke="#fff" stroke-width="28" stroke-linecap="round" stroke-linejoin="round">
-<path d="M178 122h156a68 68 0 0 1 68 68v96a68 68 0 0 1-68 68h-82l-62 50v-50h-12a68 68 0 0 1-68-68v-96a68 68 0 0 1 68-68z"/>
-<circle cx="256" cy="212" r="20" fill="#fff"/><path d="M256 228v62"/></g>
-</svg>
+<svg role="img" aria-label="MoneyFlows logo: three flowing lines" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#050505"/><path d="M5 11c5 0 6 3.6 11 3.6S24 11 27 11" stroke="#6bd3a4" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M5 17c5 0 6 3.6 11 3.6S24 17 27 17" stroke="#39a36b" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M5 23c5 0 6 3.6 11 3.6S24 23 27 23" stroke="#006241" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
