@@ -15,7 +15,7 @@ The public website of [MoneyFlows](https://apps.apple.com/us/app/id6760608278), 
 
 **[Open the site](https://yrafique.github.io/) · [See it](#see-it) · [Page map](#page-map) · [How it is built](#how-it-is-built) · [Measured](#measured)**
 
-A phone downloads 72 KB to show the home page, picture included. No framework, no build step, no analytics, no cookies.
+A phone downloads 70 KB to show the home page, picture included. No framework, no build step, no analytics, no cookies.
 
 ## See it
 
@@ -57,7 +57,7 @@ The app, as the site shows it:
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/assets/architecture-phone-dark.svg">
   <source media="(max-width: 600px)" srcset="docs/assets/architecture-phone-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/architecture-dark.svg">
-  <img src="docs/assets/architecture-light.svg" width="100%" alt="A git push to main is served by GitHub Pages over HTTPS, untouched. The browser gets index.html 6.9 KB, styles.css 8.5 KB, site.js 1.9 KB and one picture of 54.8 KB. The reader's settings then choose the palette, the picture size and the motion.">
+  <img src="docs/assets/architecture-light.svg" width="100%" alt="A git push to main is served by GitHub Pages over HTTPS, untouched. The browser gets index.html 6.9 KB, styles.css 6.1 KB, site.js 1.8 KB and one picture of 55.0 KB. The reader's settings then choose the palette, the picture size and the motion.">
 </picture>
 
 <sub>Sizes are what a phone in light mode downloads, compressed, on a first visit to the home page.</sub>
@@ -124,14 +124,14 @@ Lighthouse on the live site, three runs per page and device, 23 December 2026. E
 
 | Page | Device | Performance | Accessibility | Best practices | SEO | Largest paint | Download |
 |---|---|---|---|---|---|---|---|
-| Home | Phone | 100 | 100 | 100 | 100 | 1.4 s | 72 KB |
-| Home | Desktop | 100 | 100 | 100 | 100 | 0.4 s | 162 KB |
-| Support | Phone | 100 | 100 | 100 | 100 | 1.0 s | 14 KB |
-| Privacy | Phone | 100 | 100 | 100 | 100 | 0.9 s | 15 KB |
+| Home | Phone | 100 | 100 | 100 | 100 | 1.4 s | 70 KB |
+| Home | Desktop | 99 to 100 | 100 | 100 | 100 | 0.4 s | 160 KB |
+| Support | Phone | 100 | 100 | 100 | 100 | 0.9 s | 12 KB |
+| Privacy | Phone | 97 to 100 | 100 | 100 | 100 | 1.0 s | 13 KB |
 
-Phone runs simulate slow 4G and a processor four times slower. Paint and download are medians. Layout shift and blocking time were 0 in all of these runs. An extra set the same day showed up to 25 ms of blocking on the home page on a phone.
+Phone runs simulate slow 4G and a processor four times slower. Paint and download are medians. Layout shift was 0 in every run. Blocking time was 0 in all but one, the home page on a phone, at 24 ms.
 
-[axe-core](https://github.com/dequelabs/axe-core) found no violations on the four pages, in light and dark, at desktop and phone width. It could not judge the contrast of some text over pictures and blur. Nothing scrolls sideways at 320 pixels. These are lab results from one machine, not data from visitors. The raw figures, with the earlier run beside them, are in [`measurements.json`](docs/assets/measurements.json).
+[axe-core](https://github.com/dequelabs/axe-core) found no violations on the four pages, in light and dark, at desktop and phone width. It could not judge the contrast of some text over pictures and blur. Nothing scrolls sideways at 320 pixels. These are lab results from one machine, not data from visitors. The raw figures, with the earlier runs beside them, are in [`measurements.json`](docs/assets/measurements.json).
 
 ## Preview a change
 
