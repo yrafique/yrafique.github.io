@@ -1,5 +1,5 @@
-/* MoneyFlows site: header edge, hero entrance, digit roll, pinned product tour,
-   period chips, one-shot typing, mobile download dock. No dependencies.
+/* MoneyFlows site: header edge, hero entrance, pinned product tour,
+   mobile download dock. No dependencies.
    Everything is readable without this file; it only adds motion and the dock. */
 (function () {
   var d = document, w = window;
@@ -37,67 +37,15 @@
     });
   }
 
-  // Digit roll: each digit is a 0-9 column that slides to its value (420 ms, 45 ms stagger).
-  function buildRoll(el) {
-    var text = el.getAttribute("data-roll");
-    el.textContent = "";
-    var sr = d.createElement("span");
-    sr.className = "sr";
-    sr.textContent = text;
-    el.appendChild(sr);
-    var cols = [];
-    text.split("").forEach(function (ch) {
-      var cell = d.createElement("span");
-      cell.setAttribute("aria-hidden", "true");
-      if (/[0-9]/.test(ch)) {
-        cell.className = "roll";
-        var col = d.createElement("span");
-        col.className = "col";
-        for (var n = 0; n <= 9; n++) { var g = d.createElement("span"); g.textContent = n; col.appendChild(g); }
-        cell.appendChild(col);
-        cols.push({ col: col, digit: Number(ch) });
-      } else { cell.textContent = ch; }
-      el.appendChild(cell);
-    });
-    return cols;
-  }
-  function playRoll(cols) {
-    cols.forEach(function (c, i) {
-      c.col.style.transitionDelay = reduce ? "0ms" : i * 45 + "ms";
-      c.col.style.transform = "translate3d(0," + -(c.digit * 1.1) + "em,0)";
-    });
-  }
-  var rolls = $$("[data-roll]").map(buildRoll);
+  function turnOn(shot) { if (shot) shot.classList.add("on"); }
 
-  // One-shot typing for the research desk answer: words fade in, text is always in the DOM.
-  function typeOnce(shot) {
-    var p = $(".typed", shot);
-    if (!p || p.getAttribute("data-done")) return;
-    p.setAttribute("data-done", "1");
-    if (reduce) return;
-    var words = $$(".w", p);
-    p.parentNode.classList.add("typing");
-    var i = 0;
-    (function next() {
-      if (i >= words.length) return;
-      words[i++].classList.add("t");
-      w.setTimeout(next, 38);
-    })();
-  }
-  function turnOn(shot) {
-    if (!shot) return;
-    shot.classList.add("on");
-    if (shot.id === "shot-desk") typeOnce(shot);
-  }
-
-  // Hero: copy first, then the device, then evidence rows at 45 ms intervals and the roll.
+  // Hero: copy first, then the device.
   if (hero) {
     w.requestAnimationFrame(function () {
       hero.classList.add("in");
       var hs = $(".hero-shot");
-      if (reduce) { turnOn(hs); rolls.forEach(playRoll); return; }
+      if (reduce) { turnOn(hs); return; }
       w.setTimeout(function () { turnOn(hs); }, 330);
-      w.setTimeout(function () { rolls.forEach(playRoll); }, 420);
     });
   }
 
@@ -154,53 +102,5 @@
       setMode();
       if (wideQ.addEventListener) wideQ.addEventListener("change", setMode);
     }
-  }
-
-  // Period chips: the sample data re-renders and bars retarget from where they are (interruptible).
-  var flows = $(".flows[data-flows]");
-  if (flows) {
-    var data = JSON.parse(flows.getAttribute("data-flows"));
-    var shot = flows.closest(".shot");
-    var money = function (v) {
-      var a = Math.abs(v);
-      var s = a < 1 ? Math.round(a * 1000) + "M" : String(Math.round(a * 10) / 10) + "B";
-      return (v > 0 ? "+" : v < 0 ? "−" : "") + "$" + s;
-    };
-    var nice = function (m) {
-      var k = 1;
-      while (k * 10 <= m) k *= 10;
-      while (k > m) k /= 10;
-      var f = [1, 2, 2.5, 5, 10];
-      for (var i = 0; i < f.length; i++) if (f[i] * k >= m) return f[i] * k;
-      return 10 * k;
-    };
-    $$(".periods button", shot).forEach(function (b) {
-      b.addEventListener("click", function () {
-        var p = b.getAttribute("data-p"), vals = data.periods[p];
-        $$(".periods button", shot).forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-        var m = nice(Math.max.apply(null, vals.map(Math.abs)));
-        flows.classList.add("live");
-        $$("li", flows).forEach(function (li, i) {
-          var v = vals[i];
-          $(".fpos", li).style.setProperty("--w", (Math.max(v, 0) / m).toFixed(3));
-          $(".fneg", li).style.setProperty("--w", Math.min(Math.max(-v, 0) / (m / 2), 1).toFixed(3));
-          var arrow = $(".fval > span[aria-hidden]", li);
-          arrow.className = v > 0 ? "up" : "down";
-          arrow.textContent = v > 0 ? "↗" : "↘";
-          $(".fnum", li).textContent = money(v);
-        });
-        $$(".ticks span", shot).forEach(function (t, i) {
-          var tv = [-m / 2, 0, m / 2, m][i];
-          t.textContent = tv === 0 ? "$0" : money(tv);
-        });
-        $$(".pname", shot).forEach(function (n) { n.textContent = p; });
-        var tot = Math.round(vals.reduce(function (a, v) { return a + v; }, 0) * 100) / 100;
-        var tb = $(".ftotal", shot);
-        tb.innerHTML = "";
-        var ar = d.createElement("span");
-        ar.className = tot > 0 ? "up" : "down"; ar.setAttribute("aria-hidden", "true"); ar.textContent = tot > 0 ? "\u2197" : "\u2198";
-        tb.appendChild(ar); tb.appendChild(d.createTextNode(" " + money(tot)));
-      });
-    });
   }
 })();
