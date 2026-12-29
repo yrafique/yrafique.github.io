@@ -38,21 +38,21 @@
 <main id="main" tabindex="-1"><div class="wrap page">
 <p class="eyebrow">Legal</p>
 <h1>Privacy Policy</h1>
-<p class="subtitle">MoneyFlows &mdash; Last updated: November 24, 2026</p>
+<p class="subtitle">MoneyFlows &mdash; Last updated: December 30, 2026</p>
 <div class="prose">
 
     <h2>Summary</h2>
     <ul>
         <li>No account or sign-up. We don't know who you are.</li>
-        <li>We don't run servers that store your data. Your portfolio lives on your device and, if you turn it on, in your own iCloud.</li>
+        <li>We don't run servers that store your portfolio or chats. Your portfolio lives on your device and, when you're signed in to iCloud, in your own iCloud.</li>
         <li>No ads, no analytics SDKs, no tracking, and we don't sell data.</li>
         <li>The app does contact data providers, news sources and, for AI answers, an AI provider. Details below.</li>
         <li>Prices are 15-minute delayed and economic data is end-of-day. Nothing here is real-time.</li>
     </ul>
 
     <h2>What You Enter</h2>
-    <p>Your portfolio holdings (tickers, shares, cost basis) and watchlist are stored on your device. If you enable iCloud, they sync through your iCloud account under Apple's terms. We do not receive them.</p>
-    <p>Questions you type or speak into the AI research desk are sent to an AI provider to get an answer (see AI Features).</p>
+    <p>Your portfolio holdings (tickers, shares, cost basis) and watchlist are stored on your device. Whenever you're signed in to iCloud, your portfolio and watchlist also sync through your iCloud account under Apple's terms; there is no in-app switch. We do not store them.</p>
+    <p>Questions you type or speak into the AI research desk are sent to an AI provider to get an answer, only with your permission (see AI Features).</p>
 
     <h2>What We Do Not Collect</h2>
     <ul>
@@ -69,6 +69,7 @@
         <li><strong>Short-volume data</strong> &mdash; daily short-sale volume from fixed files. No symbol is sent.</li>
         <li><strong>Economic data providers</strong> &mdash; economic indicators, end-of-day. No symbol is sent.</li>
         <li><strong>News publishers</strong> &mdash; market-wide headlines from about 50 sources. These are fixed feed addresses, so they see only your IP address and user agent, not what you look at. News is credited to the publisher and author shown on each article. Tapping a headline opens the publisher's own site.</li>
+        <li><strong>Per-stock news and social feeds</strong> &mdash; Yahoo Finance, Google News, Seeking Alpha and StockTwits receive the stock symbol, both for stocks you view and for stocks the app looks into, such as unusual movers.</li>
         <li><strong>Embedded video</strong> &mdash; video cards load from a third-party video platform only when one is shown.</li>
     </ul>
     <p>We do not control these third parties' practices.</p>
@@ -76,9 +77,12 @@
     <h2>AI Features</h2>
     <ul>
         <li>On supported devices, some analysis runs on-device with Apple's on-device intelligence. Then your question stays on the device.</li>
-        <li>Otherwise your question and relevant market context are sent over an encrypted connection to third-party AI service providers. We may change providers at any time.</li>
-        <li>Requests pass through a cloud relay service we operate. The relay forwards requests and does not log or store their content.</li>
-        <li><strong>Portfolio sharing is off by default.</strong> Only if you turn on "Share portfolio with AI assistant" in Settings are your holdings (tickers, share counts, values, cash, profit/loss) included in AI chat and the portfolio review, and sent to the same providers. With it off, the portfolio review is generated on your device.</li>
+        <li>Otherwise your question and relevant market context are sent over an encrypted connection to third-party AI providers: Anthropic and Google.</li>
+        <li><strong>Your permission comes first.</strong> The app asks before anything is sent to Anthropic or Google. Without your permission, nothing is sent to them. You can change your choice in Settings at any time.</li>
+        <li>Requests normally pass through a cloud relay service we operate, which forwards them to Anthropic and does not log or store their content. If the relay request fails, the app may send it from your device directly to Google (Gemini).</li>
+        <li><strong>Daily limit.</strong> The relay receives a device identifier specific to our apps to limit AI use to 10 questions a day. It keeps a daily count under a hashed (scrambled) form of that identifier, not the identifier itself.</li>
+        <li><strong>Web search.</strong> The AI provider may run a web search to answer a question.</li>
+        <li><strong>Portfolio sharing is off by default.</strong> Only if you turn on "Share portfolio with AI assistant" in Settings are your holdings (tickers, share counts, values, cash, profit/loss) included in AI chat and the portfolio review, and sent to the same providers. They pass through our relay (or go directly to Google if the relay request fails), and the relay does not store them. With it off, the portfolio review is generated on your device.</li>
         <li>Don't enter sensitive personal information into the AI. Chat questions are not tied to any account.</li>
     </ul>
     <p>Each AI provider's own privacy policy governs how it handles what it receives. AI output is informational only and may be inaccurate.</p>
@@ -87,7 +91,7 @@
     <ul>
         <li><strong>What is saved.</strong> Memory is a short text note the assistant builds from your answers to the setup questions and from your chats: goals, experience, interests, preferences and recent topics. It is capped at a small size. Each AI chat is also saved as a thread (up to 50, with a title and short summary) so you can continue it later. Memory is on by default and you can turn it off.</li>
         <li><strong>Where.</strong> On your device only. We do not sync it to our servers. Like other app data, it may be included in your device backups under Apple's terms.</li>
-        <li><strong>What is sent.</strong> Before memory is sent for the first time, the app shows a notice saying that what you tell the assistant and what it remembers is saved on your device and sent to an AI service, with an off switch. When memory is on, your memory note, the current chat's summary and your recent messages in that chat are sent with each question to the AI service (through our relay), where they are processed to produce the answer. Separately, to update memory and chat titles, the app periodically sends recent messages from a chat to the AI service to be summarised. Holdings are only remembered if "Share portfolio with AI assistant" is on. When memory is off, your memory note is not sent and nothing new is learned, but chats are still saved on your device and recent messages from the current chat are still sent with each question.</li>
+        <li><strong>What is sent.</strong> Before memory is sent for the first time, the app shows a notice saying that what you tell the assistant and what it remembers is saved on your device and sent to an AI service, with an off switch. When memory is on, your memory note, the current chat's summary and your recent messages in that chat are sent with each question to the AI service (through our relay, or directly to Google if the relay request fails), where they are processed to produce the answer. Separately, to update memory and chat titles, the app periodically sends recent messages from a chat to the AI service to be summarised. Holdings are only remembered if "Share portfolio with AI assistant" is on. When memory is off, your memory note is not sent and nothing new is learned, but chats are still saved on your device and recent messages from the current chat are still sent with each question.</li>
         <li><strong>Control.</strong> In Settings, open the memory screen to read, edit or delete any item, export it, turn "Remember me" off, or choose "Clear all memory". Delete a single chat, or choose "Delete all chats", from the Chats list. "Clear all memory" also removes the on-device list of past memory changes; it does not delete your chats. Deleting the app removes everything.</li>
         <li><strong>Retention.</strong> Memory and chats stay on your device until you delete them or delete the app. We keep no copy.</li>
     </ul>
@@ -102,7 +106,7 @@
     <p>Portfolio, watchlist and settings are stored on your device. Cached market data and AI-answer feedback are kept in local databases that stay on the device, as are AI memory and saved chats. Removing a holding deletes it immediately, and deleting the app removes all local data. iCloud copies are managed in your iCloud settings.</p>
 
     <h2>Security</h2>
-    <p>Network requests use HTTPS/TLS. Because we have no accounts and no data-storing backend, there is no central store of your personal data.</p>
+    <p>Network requests use HTTPS/TLS. We have no accounts and no central store of your portfolio, questions or chats. The relay keeps only the hashed daily count described under AI Features.</p>
 
     <h2>Not Investment Advice</h2>
     <p>MoneyFlows is a research tool. It does not provide investment, financial, tax or legal advice. Data may be delayed or inaccurate, and AI output can be wrong. Do your own research and consider a licensed professional.</p>
